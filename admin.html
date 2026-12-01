@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boundless Moments - Professional Photography</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img class="logocc" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx_IEoeb9eDPbXdAkCHy_yFOqxtCE0pRvXZw&s" alt="Boundless Moments logo">
+        <span class="l">Boundless Moments</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallary.html">Gallery</a></li>
+        <li><a href="skills.html">Experience & Skills</a></li>
+        <li><a href="boundless.html">About</a></li>
+        <li><a href="pcontact.html">Contact</a></li>
+        <li><a href="admin.html" class="active">Admin Panel</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Boundless Moments</h1>
+      <p>Capturing Life’s Most Precious Memories with Creativity & Precision</p>
+      <a href="#contact" class="btn">Book a Session</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-text">
+      <h2>About Boundless Moments</h2>
+      <p>
+        <strong>Boundless Moments</strong> is a professional photography studio dedicated to capturing timeless memories with artistic precision.
+        With years of experience in wedding, landscape, portrait, and event photography, we create visual stories that celebrate life’s most extraordinary moments.
+      </p>
+      <p>
+        Our passion lies in excellence and creativity, delivering images that are not just pictures, but emotions frozen in time.
+        Every frame we capture is a masterpiece that reflects the essence of our clients’ moments.
+      </p>
+      <ul>
+        <li>Expert Wedding & Event Photography</li>
+        <li>Stunning Landscape & Portrait Projects</li>
+        <li>Creative Storytelling Through Every Frame</li>
+        <li>Tailored Experience for Every Client</li>
+      </ul>
+    </div>
+    <div class="about-image">
+      <img src="https://mymodernmet.com/wp/wp-content/uploads/2021/12/kristina-makeeva-eoy-photo-1.jpeg" alt="Professional Photography">
+    </div>
+  </section>
+
+  <!-- Skills & Services Section -->
+  <section class="skills" id="skills">
+    <h2>Our Expertise</h2>
+    <p>We specialize in diverse photography domains, combining creativity with technical excellence.</p>
+    <div class="skills-container">
+      <div class="skill">
+        <h3>Wedding Photography</h3>
+        <div class="skill-bar"><div class="skill-level" style="width: 95%"></div></div>
+      </div>
+      <div class="skill">
+        <h3>Landscape Photography</h3>
+        <div class="skill-bar"><div class="skill-level" style="width: 90%"></div></div>
+      </div>
+      <div class="skill">
+        <h3>Portrait Photography</h3>
+        <div class="skill-bar"><div class="skill-level" style="width: 85%"></div></div>
+      </div>
+      <div class="skill">
+        <h3>Event Photography</h3>
+        <div class="skill-bar"><div class="skill-level" style="width: 80%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recognition / Awards Section -->
+  <section class="recognition" id="recognition">
+    <h2>Recognitions & Awards</h2>
+    <ul class="award-list">
+      <li><span class="award-dot">•</span> Best Wedding Photographer – 2023</li>
+      <li><span class="award-dot">•</span> Top Landscape Photo Award – 2022</li>
+      <li><span class="award-dot">•</span> Creative Portraits Recognition – 2021</li>
+    </ul>
+  </section>
+
+  <!-- Admin Dashboard Section -->
+  <section class="admin-section" id="admin">
+    <h2>Admin Panel</h2>
+    <p>Manage portfolios, gallery items, and client messages efficiently from this panel.</p>
+
+    <!-- Shown only in view-only (demo) mode -->
+    <div id="demoNotice" hidden style="max-width:700px;margin:0 auto 30px;padding:12px 20px;border:1px solid rgba(255,193,7,0.6);border-radius:12px;background:rgba(255,193,7,0.1);color:#ffc107;font-weight:600;font-size:0.95em;">
+      Demo mode (view-only): you can browse everything here, but adding, editing and deleting are disabled.
+    </div>
+
+    <div class="admin-container">
+
+      <div class="admin-card">
+        <h3>Portfolio Items</h3>
+        <button class="add-btn" id="addPortfolioBtn">+ Add New Portfolio</button>
+        <ul class="admin-list" id="portfolioList"></ul>
+      </div>
+
+      <div class="admin-card">
+        <h3>Gallery Items</h3>
+        <button class="add-btn" id="addGalleryBtn">+ Add New Image</button>
+        <ul class="admin-list" id="galleryList"></ul>
+      </div>
+
+      <div class="admin-card">
+        <h3>Client Messages <span class="msg-badge" id="msgCount">0</span></h3>
+        <button class="add-btn" id="clearAllBtn">Clear All Messages</button>
+        <ul class="admin-list" id="messageList"></ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Message Viewer (popup) -->
+  <div class="modal-overlay" id="msgModal" hidden>
+    <div class="modal-box">
+      <h3 id="modalSubject"></h3>
+      <p class="msg-meta"><strong>From:</strong> <span id="modalName"></span> (<span id="modalEmail"></span>)</p>
+      <p class="msg-meta"><strong>Received:</strong> <span id="modalDate"></span></p>
+      <p class="msg-body" id="modalBody"></p>
+      <button class="add-btn" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Add / Edit Item (popup) -->
+  <div class="modal-overlay" id="formModal" hidden>
+    <div class="modal-box">
+      <h3 id="formTitle">Add New Item</h3>
+      <form id="itemForm">
+        <div class="form-group">
+          <label for="itemTitle">Title</label>
+          <input type="text" id="itemTitle" maxlength="60" placeholder="e.g. Himalayan Sunrise" required>
+        </div>
+
+        <div class="form-group" id="categoryGroup">
+          <label for="itemCategory">Category</label>
+          <select id="itemCategory">
+            <option value="wedding">Wedding</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+            <option value="nature">Nature</option>
+            <option value="events">Events</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="itemImage">Image URL (optional)</label>
+          <input type="url" id="itemImage" placeholder="https://example.com/photo.jpg">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="add-btn">Save</button>
+          <button type="button" class="add-btn cancel-btn" id="cancelFormBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>&copy; 2025 Boundless Moments | Contact: info@example.com | +977 98XXXXXXXX</p>
+  </footer>
+
+  <script>
+    /* =====================================================
+       VIEW-ONLY SWITCH
+       true  = visitors can only look (use this when published)
+       false = you can add, edit and delete (use on your own computer)
+       ===================================================== */
+    const VIEW_ONLY = true;
+
+    if (VIEW_ONLY) {
+      document.getElementById("demoNotice").hidden = false;
+      ["addPortfolioBtn", "addGalleryBtn", "clearAllBtn"].forEach(id => {
+        document.getElementById(id).hidden = true;
+      });
+    }
+
+    /* ================= Helpers ================= */
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+    }
+
+    /* ================= Portfolio & Gallery ================= */
+    const KEYS = { portfolio: "bm_portfolio", gallery: "bm_gallery" };
+
+    const DEFAULTS = {
+      portfolio: [
+        { id: 1, title: "Wedding Photography", category: "wedding", image: "" },
+        { id: 2, title: "Nature Projects", category: "nature", image: "" },
+        { id: 3, title: "Commercial Work", category: "events", image: "" }
+      ],
+      gallery: [
+        { id: 4, title: "Sunset", image: "" },
+        { id: 5, title: "Portrait", image: "" },
+        { id: 6, title: "Street Photography", image: "" }
+      ]
+    };
+
+    const LISTS = {
+      portfolio: document.getElementById("portfolioList"),
+      gallery: document.getElementById("galleryList")
+    };
+
+    const LABELS = { portfolio: "Portfolio item", gallery: "Gallery image" };
+
+    function saveItems(type, items) {
+      if (VIEW_ONLY) return;
+      try {
+        localStorage.setItem(KEYS[type], JSON.stringify(items));
+      } catch (e) {
+        console.error("Could not save " + type, e);
+        showToast("Could not save changes.");
+      }
+    }
+
+    function loadItems(type) {
+      try {
+        const raw = localStorage.getItem(KEYS[type]);
+        if (raw === null) {
+          const seeded = DEFAULTS[type].map(x => ({ ...x }));
+          saveItems(type, seeded);
+          return seeded;
+        }
+        return JSON.parse(raw) || [];
+      } catch (e) {
+        return DEFAULTS[type].map(x => ({ ...x }));
+      }
+    }
+
+    function renderItems(type) {
+      const list = LISTS[type];
+      const items = loadItems(type);
+      list.innerHTML = "";
+
+      if (items.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "msg-empty";
+        empty.textContent = VIEW_ONLY
+          ? "Nothing here yet."
+          : "Nothing here yet. Use the button above to add one.";
+        list.appendChild(empty);
+        return;
+      }
+
+      items.forEach(item => {
+        const li = document.createElement("li");
+
+        if (item.image) {
+          const img = document.createElement("img");
+          img.className = "item-thumb";
+          img.src = item.image;
+          img.alt = item.title;
+          img.addEventListener("error", () => img.remove());
+          li.appendChild(img);
+        }
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const title = document.createElement("span");
+        title.className = "item-title";
+        title.textContent = item.title;
+        info.appendChild(title);
+
+        if (type === "portfolio" && item.category) {
+          const tag = document.createElement("span");
+          tag.className = "item-tag";
+          tag.textContent = item.category;
+          info.appendChild(tag);
+        }
+        li.appendChild(info);
+
+        if (!VIEW_ONLY) {
+          const actions = document.createElement("div");
+          actions.className = "actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => openForm(type, item.id));
+
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => deleteItem(type, item.id));
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          li.appendChild(actions);
+        }
+
+        list.appendChild(li);
+      });
+    }
+
+    function deleteItem(type, id) {
+      if (VIEW_ONLY) return;
+      if (!confirm("Delete this item?")) return;
+      saveItems(type, loadItems(type).filter(x => x.id !== id));
+      renderItems(type);
+      showToast(LABELS[type] + " deleted.");
+    }
+
+    /* ---------- Add / Edit form ---------- */
+    const formModal = document.getElementById("formModal");
+    const itemForm = document.getElementById("itemForm");
+    const categoryGroup = document.getElementById("categoryGroup");
+    let formType = null;
+    let editingId = null;
+
+    function openForm(type, id) {
+      if (VIEW_ONLY) return;
+      formType = type;
+      editingId = id || null;
+      itemForm.reset();
+
+      categoryGroup.hidden = type !== "portfolio";
+
+      if (editingId) {
+        const item = loadItems(type).find(x => x.id === editingId);
+        if (!item) return;
+        document.getElementById("formTitle").textContent = "Edit " + LABELS[type];
+        document.getElementById("itemTitle").value = item.title;
+        document.getElementById("itemImage").value = item.image || "";
+        if (type === "portfolio") {
+          document.getElementById("itemCategory").value = item.category || "wedding";
+        }
+      } else {
+        document.getElementById("formTitle").textContent =
+          type === "portfolio" ? "Add New Portfolio" : "Add New Image";
+      }
+
+      formModal.hidden = false;
+      document.getElementById("itemTitle").focus();
+    }
+
+    itemForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (VIEW_ONLY) return;
+
+      const title = document.getElementById("itemTitle").value.trim();
+      const image = document.getElementById("itemImage").value.trim();
+
+      if (!title) {
+        showToast("Please enter a title.");
+        return;
+      }
+      if (image && !/^https?:\/\//i.test(image)) {
+        showToast("Image URL must start with http:// or https://");
+        return;
+      }
+
+      const items = loadItems(formType);
+
+      if (editingId) {
+        const item = items.find(x => x.id === editingId);
+        if (item) {
+          item.title = title;
+          item.image = image;
+          if (formType === "portfolio") {
+            item.category = document.getElementById("itemCategory").value;
+          }
+        }
+        showToast(LABELS[formType] + " updated.");
+      } else {
+        const newItem = { id: Date.now(), title: title, image: image };
+        if (formType === "portfolio") {
+          newItem.category = document.getElementById("itemCategory").value;
+        }
+        items.push(newItem);
+        showToast(LABELS[formType] + " added.");
+      }
+
+      saveItems(formType, items);
+      renderItems(formType);
+      closeForm();
+    });
+
+    function closeForm() { formModal.hidden = true; }
+
+    document.getElementById("addPortfolioBtn").addEventListener("click", () => openForm("portfolio"));
+    document.getElementById("addGalleryBtn").addEventListener("click", () => openForm("gallery"));
+    document.getElementById("cancelFormBtn").addEventListener("click", closeForm);
+    formModal.addEventListener("click", e => { if (e.target === formModal) closeForm(); });
+
+    /* ================= Client Messages ================= */
+    const STORAGE_KEY = "bm_messages";
+    const listEl = document.getElementById("messageList");
+    const countEl = document.getElementById("msgCount");
+    const modal = document.getElementById("msgModal");
+
+    function loadMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMessages(messages) {
+      if (VIEW_ONLY) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      } catch (e) {
+        console.error("Could not save messages", e);
+      }
+    }
+
+    function renderMessages() {
+      const messages = loadMessages();
+      listEl.innerHTML = "";
+
+      const unread = messages.filter(m => !m.read).length;
+      countEl.textContent = unread;
+      countEl.hidden = unread === 0;
+
+      if (messages.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "msg-empty";
+        empty.textContent = "No messages yet.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      // newest first
+      messages.slice().reverse().forEach(m => {
+        const li = document.createElement("li");
+        if (!m.read) li.classList.add("unread");
+
+        const title = document.createElement("span");
+        title.className = "msg-title";
+        title.textContent = m.name + ": " + m.subject;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const viewBtn = document.createElement("button");
+        viewBtn.textContent = "View";
+        viewBtn.addEventListener("click", () => openMessage(m.id));
+        actions.appendChild(viewBtn);
+
+        if (!VIEW_ONLY) {
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => deleteMessage(m.id));
+          actions.appendChild(delBtn);
+        }
+
+        li.appendChild(title);
+        li.appendChild(actions);
+        listEl.appendChild(li);
+      });
+    }
+
+    function openMessage(id) {
+      const messages = loadMessages();
+      const m = messages.find(x => x.id === id);
+      if (!m) return;
+
+      document.getElementById("modalSubject").textContent = m.subject;
+      document.getElementById("modalName").textContent = m.name;
+      document.getElementById("modalEmail").textContent = m.email;
+      document.getElementById("modalDate").textContent = new Date(m.date).toLocaleString();
+      document.getElementById("modalBody").textContent = m.message;
+      modal.hidden = false;
+
+      if (!VIEW_ONLY && !m.read) {
+        m.read = true;
+        saveMessages(messages);
+        renderMessages();
+      }
+    }
+
+    function deleteMessage(id) {
+      if (VIEW_ONLY) return;
+      if (!confirm("Delete this message?")) return;
+      saveMessages(loadMessages().filter(m => m.id !== id));
+      renderMessages();
+      showToast("Message deleted.");
+    }
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      if (VIEW_ONLY) return;
+      if (loadMessages().length === 0) return;
+      if (confirm("Delete ALL messages?")) {
+        saveMessages([]);
+        renderMessages();
+        showToast("All messages deleted.");
+      }
+    });
+
+    function closeModal() { modal.hidden = true; }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+    /* ================= Shared ================= */
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeForm();
+      }
+    });
+
+    // Update automatically if data changes in another tab
+    window.addEventListener("storage", e => {
+      if (e.key === STORAGE_KEY) renderMessages();
+      if (e.key === KEYS.portfolio) renderItems("portfolio");
+      if (e.key === KEYS.gallery) renderItems("gallery");
+    });
+
+    renderItems("portfolio");
+    renderItems("gallery");
+    renderMessages();
+  </script>
+
+</body>
+</html>

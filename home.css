@@ -1,0 +1,221 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Google Font */
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: url('https://wallpapercave.com/wp/wp2855723.jpg') 
+              no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  position: fixed; 
+  top: 0; left: 0;
+  width: 100%;
+  font-weight: 600;
+  z-index: 1000;
+  border-radius: 0 0 2px 2px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  color: #fff;
+}
+.logo img { height: 48px; border-radius: 50%; }
+
+.nav-links { list-style: none; display: flex; gap: 25px; }
+.nav-links li a {
+  text-decoration: none;
+  color: #ffc107;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.nav-links li a:hover{
+  color: #fff;
+}
+
+.nav-links li a.active { 
+  color: #fff; 
+  font-weight: 600; 
+}
+
+.hero::before,
+.featured-projects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* 0.5 = 50% dark */
+  z-index: 0;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* overlay */
+}
+
+.hero .hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 32px;
+  background: linear-gradient(45deg, #e27a19, #5a480d);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: linear-gradient(45deg, #fffdfd, #ffffff);
+  color: #050329;
+  transform: scale(1.05);
+}
+
+/* Featured Projects Section */
+.featured-projects {
+  padding: 80px 50px;
+  text-align: center;
+  position: relative;
+  overflow-x: hidden;
+  backdrop-filter: blur(0px);
+
+}
+
+/* Section Title */
+.featured-projects h2 {
+  font-size: 40px;
+  margin-bottom: 50px;
+  color: rgb(255, 240, 31); /* highlight color */
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Glass-like Project Cards */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.15); /* slightly brighter glass */
+  backdrop-filter: blur(10px); /* stronger blur for cards */
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.9);
+  transition: all 0.4s ease;
+  color: #fff;
+}
+
+/* Card Hover */
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Card Images */
+.project-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  filter: brightness(100%);
+  transition: all 0.5s ease;
+}
+
+.project-card:hover img {
+  filter: brightness(90%);
+  transform: scale(1.05);
+}
+
+/* Card Titles */
+.project-card h3 {
+  margin: 18px 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Card Descriptions */
+.project-card p {
+  padding: 0 20px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #eee;
+}
+.footer{
+  align-items: center;
+  text-align: center;
+  padding-bottom: 25px;
+   font-size: 0.95em;
+   letter-spacing: 0.5px;
+}

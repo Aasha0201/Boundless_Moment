@@ -1,0 +1,102 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+/* Body with background image */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('https://images.unsplash.com/photo-1491466424936-e304919aada7?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8NGslMjB3YWxscGFwZXJ8ZW58MHx8MHx8fDA%3D') no-repeat center center/cover; /* add your image path */
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.login-circle {
+  position: relative;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.01); /* very light */
+  backdrop-filter: blur(20px);           /* stronger blur for glass effect */
+  -webkit-backdrop-filter: blur(10px);   /* for Safari */
+  box-shadow: inset 2px 2px 15px rgba(255,255,255,0.2),
+              5px 5px 20px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    
+    .login{
+       font-size: xx-large;
+       font-weight: bolder;
+       align-content: center;
+    }
+
+    .input-box {
+      width: 70%;
+      margin: 10px 0;
+      text-align: left;
+      font-size: 25px;
+      font-weight: bold;
+      color: rgb(255, 255, 255);
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-bottom: 3px solid #ffffff;
+      background: transparent;
+      color: #fff;
+      outline: none;
+      font-size: 14px;
+    }
+    .pl{
+        background-color: #ffffff;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 10px 35px;
+      background: rgb(254, 255, 255);
+      color: black;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #000000;
+      color: rgb(255, 255, 255);
+    }
+
+    .forgot {
+      margin-top: 12px;
+      font-size: 15px;
+      color: rgb(255, 255, 255);
+    }
+
+    .forgot a {
+      color: skyblue;
+      text-decoration: underline;
+
+    }
+  

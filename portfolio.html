@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Boundless Moments</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img class="logocc" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx_IEoeb9eDPbXdAkCHy_yFOqxtCE0pRvXZw&s" alt="Boundless Moments logo">
+        <span class="l">Boundless Moments</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="gallary.html">Gallery</a></li>
+        <li><a href="skills.html">Experience & Skills</a></li>
+        <li><a href="boundless.html">About</a></li>
+        <li><a href="pcontact.html">Contact</a></li>
+        <li><a href="admin.html">Admin Panel</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="portfolio-hero">
+    <h1>My Portfolio</h1>
+    <p>A collection of my best captured moments – weddings, portraits, landscapes, and events.</p>
+  </section>
+
+  <!-- Category Filter -->
+  <div class="portfolio-filter">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="wedding">Weddings</button>
+    <button class="filter-btn" data-filter="portrait">Portraits</button>
+    <button class="filter-btn" data-filter="landscape">Landscapes</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="events">Events</button>
+  </div>
+
+  <!-- Portfolio Grid -->
+  <section class="portfolio-grid">
+    <div class="portfolio-card wedding">
+      <img src="https://cacgsomerset.co.uk/wp-content/uploads/2022/09/wedding_image.jpg" alt="Wedding">
+      <div class="card-overlay">
+        <h3>Wedding Moments</h3>
+        <p>Elegant & timeless memories from special days.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card landscape">
+      <img src="https://images.squarespace-cdn.com/content/v1/6155d3e1efac2817492e5263/aa326b8d-94b2-4ac2-a560-612b4de36410/Asheville-Header.jpg" alt="Landscape">
+      <div class="card-overlay">
+        <h3>Landscape Views</h3>
+        <p>Capturing the beauty of nature’s vast horizons.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card portrait">
+      <img src="https://new.ephotovn.com/wp-content/uploads/2019/11/Setting-Up-a-Photography-Business.jpg" alt="Portrait">
+      <div class="card-overlay">
+        <h3>Portrait Sessions</h3>
+        <p>Creative and intimate storytelling through faces.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card events">
+      <img src="https://media.istockphoto.com/id/612630478/photo/hong-kong-night-scene.jpg?s=612x612&w=0&k=20&c=LaqZW6aNVDZml82sogDY_JIsZflcKoZIXO8yeics5BA=" alt="Events">
+      <div class="card-overlay">
+        <h3>City Nights</h3>
+        <p>Urban life, lights, and unforgettable vibes.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card nature">
+      <img src="https://static.vecteezy.com/system/resources/thumbnails/049/855/347/small_2x/nature-background-high-resolution-wallpaper-for-a-serene-and-stunning-view-photo.jpg" alt="Nature">
+      <div class="card-overlay">
+        <h3>Nature</h3>
+        <p>Nature beauty, lights, and unforgettable vibes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="portfolio-testimonials">
+    <h2 class="txt">What Clients Say</h2>
+    <div class="testimonial">
+      <p>“Boundless Moments captured our wedding perfectly – every detail felt alive.”</p>
+      <span>- Ash & Manish </span>
+    </div>
+    <div class="testimonial">
+      <p>“Boundless Moments transformed our ideas into stunning visuals – the creativity and professionalism were unmatched.”</p>
+      <span>- Sudeep Bhandari</span>
+    </div>
+    <div class="testimonial">
+      <p>“Working with Boundless Moments was effortless – every shot captured the essence perfectly.”</p>
+      <span>- Ruman Thapa </span>
+    </div>
+    <div class="testimonial">
+      <p>“The team at Boundless Moments demonstrated remarkable skill and professionalism, capturing moments with grace and precision.”</p>
+      <span>- Rajak Sakya </span>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="portfolio-cta">
+    <h2>Let's Create Something Beautiful Together</h2>
+    <a href="pcontact.html" class="btn">Contact Me</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Boundless Moments | All Rights Reserved</p>
+  </footer>
+
+  <!-- Filter Script -->
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".portfolio-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        cards.forEach(card => {
+          const show = filter === "all" || card.classList.contains(filter);
+          card.classList.toggle("hide", !show);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

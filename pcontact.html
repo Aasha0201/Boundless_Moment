@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Boundless Moments</title>
+  <link rel="stylesheet" href="pcontact.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img class="logocc" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx_IEoeb9eDPbXdAkCHy_yFOqxtCE0pRvXZw&s" alt="Boundless Moments logo">
+        <span class="l">Boundless Moments</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallary.html">Gallery</a></li>
+        <li><a href="skills.html">Experience & Skills</a></li>
+        <li><a href="boundless.html">About</a></li>
+        <li><a href="pcontact.html" class="active">Contact</a></li>
+        <li><a href="admin.html">Admin Panel</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We'd love to hear from you! Reach out for inquiries, bookings, or collaborations.</p>
+
+    <div class="contact-container">
+      <!-- Contact Form -->
+      <form class="contact-form" id="contactForm">
+        <div class="input-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+        <div class="input-group">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="input-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Subject" required>
+        </div>
+        <div class="input-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Type your message" required></textarea>
+        </div>
+        <button type="submit">Send Message</button>
+        <p id="formStatus" role="status" style="margin-top:12px; font-weight:600;"></p>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>Email: <a href="mailto:info@example.com">info@example.com</a></p>
+        <p>Phone: +977-98XXXXXXXX</p>
+        <p>Address: Kathmandu, Nepal</p>
+        <h3>Follow Us</h3>
+        <p>
+          <a href="#">Facebook</a> |
+          <a href="#">Instagram</a> |
+          <a href="#">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Boundless Moments | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "bm_messages";
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("formStatus");
+
+    function loadMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const newMessage = {
+        id: Date.now(),
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim(),
+        date: new Date().toISOString(),
+        read: false
+      };
+
+      try {
+        const messages = loadMessages();
+        messages.push(newMessage);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+        form.reset();
+        statusEl.style.color = "#4caf50";
+        statusEl.textContent = "Thank you! Your message has been sent.";
+      } catch (err) {
+        statusEl.style.color = "#ff6b6b";
+        statusEl.textContent = "Sorry, your message could not be saved. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
