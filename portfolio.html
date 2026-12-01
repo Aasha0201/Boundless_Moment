@@ -1,19 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio - Boundless Moments</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="portfolio.css">
 </head>
+
 <body>
+
   <!-- Navigation Bar -->
   <header>
     <nav class="navbar">
+
       <div class="logo">
-        <img class="logocc" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx_IEoeb9eDPbXdAkCHy_yFOqxtCE0pRvXZw&s" alt="Boundless Moments logo">
+        <img class="logocc"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx_IEoeb9eDPbXdAkCHy_yFOqxtCE0pRvXZw&s"
+          alt="Boundless Moments logo">
         <span class="l">Boundless Moments</span>
       </div>
+
       <ul class="nav-links">
         <li><a href="home.html">Home</a></li>
         <li><a href="portfolio.html" class="active">Portfolio</a></li>
@@ -23,6 +35,7 @@
         <li><a href="pcontact.html">Contact</a></li>
         <li><a href="admin.html">Admin Panel</a></li>
       </ul>
+
     </nav>
   </header>
 
@@ -44,6 +57,7 @@
 
   <!-- Portfolio Grid -->
   <section class="portfolio-grid">
+
     <div class="portfolio-card wedding">
       <img src="https://cacgsomerset.co.uk/wp-content/uploads/2022/09/wedding_image.jpg" alt="Wedding">
       <div class="card-overlay">
@@ -83,27 +97,34 @@
         <p>Nature beauty, lights, and unforgettable vibes.</p>
       </div>
     </div>
+
   </section>
 
   <!-- Testimonials -->
   <section class="portfolio-testimonials">
+
     <h2 class="txt">What Clients Say</h2>
+
     <div class="testimonial">
       <p>“Boundless Moments captured our wedding perfectly – every detail felt alive.”</p>
-      <span>- Ash & Manish </span>
+      <span>- Ash & Manish</span>
     </div>
+
     <div class="testimonial">
       <p>“Boundless Moments transformed our ideas into stunning visuals – the creativity and professionalism were unmatched.”</p>
       <span>- Sudeep Bhandari</span>
     </div>
+
     <div class="testimonial">
       <p>“Working with Boundless Moments was effortless – every shot captured the essence perfectly.”</p>
-      <span>- Ruman Thapa </span>
+      <span>- Ruman Thapa</span>
     </div>
+
     <div class="testimonial">
       <p>“The team at Boundless Moments demonstrated remarkable skill and professionalism, capturing moments with grace and precision.”</p>
-      <span>- Rajak Sakya </span>
+      <span>- Rajak Sakya</span>
     </div>
+
   </section>
 
   <!-- Call to Action -->
@@ -124,16 +145,20 @@
 
     filterButtons.forEach(button => {
       button.addEventListener("click", () => {
+
         filterButtons.forEach(b => b.classList.remove("active"));
         button.classList.add("active");
 
         const filter = button.dataset.filter;
+
         cards.forEach(card => {
           const show = filter === "all" || card.classList.contains(filter);
           card.classList.toggle("hide", !show);
         });
+
       });
     });
   </script>
+
 </body>
 </html>

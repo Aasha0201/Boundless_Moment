@@ -1,3 +1,4 @@
+
 /* Reset */
 * {
   margin: 0;
@@ -5,23 +6,30 @@
   box-sizing: border-box;
 }
 
-/* Google Font */
+/* Body */
 body {
   font-family: 'Poppins', sans-serif;
   min-height: 100vh;
-  background: url('https://wallpapercave.com/wp/wp2855723.jpg') 
+  background: url('https://wallpapercave.com/wp/wp2855723.jpg')
               no-repeat center center fixed;
   background-size: cover;
   color: #fff;
   position: relative;
+  overflow-x: hidden;
 }
 
+/* Background Overlay */
 body::before {
   content: "";
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.55)
+  );
   z-index: -1;
 }
 
@@ -35,8 +43,9 @@ body::before {
   border: 1px solid rgba(255,255,255,0.2);
   backdrop-filter: blur(20px);
   box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  position: fixed; 
-  top: 0; left: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   font-weight: 600;
   z-index: 1000;
@@ -49,38 +58,53 @@ body::before {
   gap: 10px;
   font-size: 22px;
   color: #fff;
+  white-space: nowrap;
 }
-.logo img { height: 48px; border-radius: 50%; }
 
-.nav-links { list-style: none; display: flex; gap: 25px; }
+.logo img {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
 .nav-links li a {
   text-decoration: none;
   color: #ffc107;
   font-weight: 600;
   transition: 0.3s;
+  font-size: 14px;
 }
-.nav-links li a:hover{
+
+.nav-links li a:hover {
   color: #fff;
 }
 
-.nav-links li a.active { 
-  color: #fff; 
-  font-weight: 600; 
+.nav-links li a.active {
+  color: #fff;
+  font-weight: 600;
 }
+
 
 /* Common Section Styling */
 section {
-  padding: 80px 20px;
+  width: calc(100% - 40px);
   max-width: 1100px;
-  margin: auto;
+  padding: 80px 30px;
+  margin: 140px auto 50px;
   text-align: center;
   color: #fff;
   background: rgba(0,0,0,0.55);
   backdrop-filter: blur(5px);
   border-radius: 20px;
   box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-  margin-bottom: 50px;
-  margin-top: 100px;
 }
 
 section h2 {
@@ -90,11 +114,13 @@ section h2 {
   font-weight: 700;
 }
 
-section p {
+section > p {
   font-size: 1.2em;
   margin-bottom: 40px;
   color: #f0f0f0;
+  line-height: 1.7;
 }
+
 
 /* Timeline Styling */
 .timeline {
@@ -109,12 +135,24 @@ section p {
   border-radius: 15px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.4);
   text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+  transform: translateY(-4px);
 }
 
 .timeline-item h3 {
   color: #ffc107;
   margin-bottom: 10px;
+  font-size: 1.2em;
 }
+
+.timeline-item p {
+  color: #f0f0f0;
+  line-height: 1.7;
+}
+
 
 /* Skills Styling */
 .skills-container {
@@ -127,11 +165,13 @@ section p {
 .skill {
   width: 100%;
   max-width: 600px;
+  text-align: left;
 }
 
 .skill h3 {
   margin-bottom: 8px;
   color: #ffc107;
+  font-size: 1.1em;
 }
 
 .skill-bar {
@@ -139,6 +179,7 @@ section p {
   border-radius: 10px;
   overflow: hidden;
   height: 18px;
+  width: 100%;
 }
 
 .skill-level {
@@ -146,6 +187,7 @@ section p {
   background: #ffc107;
   border-radius: 10px;
 }
+
 
 /* Awards Styling */
 .award-list {
@@ -161,31 +203,166 @@ section p {
   box-shadow: 0 6px 15px rgba(0,0,0,0.35);
   text-align: left;
   color: #f0f0f0;
-}
-
-/* Responsive */
-@media screen and (max-width: 900px) {
-  .skills-container {
-    align-items: center;
-  }
+  line-height: 1.6;
 }
 
 
 /* Footer */
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 20px 15px;
   font-size: 0.9em;
   color: #ddd;
   margin-top: 40px;
-  padding-top: 1px;
 }
 
-/* Responsive */
-@media(max-width: 900px){
-  .skills-grid {
-    grid-template-columns: 1fr;
+footer p {
+  line-height: 1.6;
+}
+
+
+/* Tablet Responsive Design */
+@media screen and (max-width: 1000px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 20px;
   }
-  .navbar { flex-direction: column; gap: 15px; }
-  .hero, section, .timeline-item, .skill { width: 90%; margin: 50px auto; }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .nav-links li a {
+    font-size: 13px;
+  }
+
+  section {
+    margin-top: 160px;
+  }
+
+  section h2 {
+    font-size: 2.3em;
+  }
+
+}
+
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 600px) {
+
+  body {
+    background-attachment: scroll;
+  }
+
+  .navbar {
+    position: relative;
+    padding: 15px 12px;
+    gap: 15px;
+  }
+
+  .logo {
+    justify-content: center;
+    font-size: 19px;
+  }
+
+  .logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 10px 15px;
+  }
+
+  .nav-links li a {
+    font-size: 12px;
+  }
+
+  section {
+    width: calc(100% - 24px);
+    padding: 45px 18px;
+    margin: 25px auto;
+    border-radius: 15px;
+  }
+
+  section h2 {
+    font-size: 1.8em;
+    line-height: 1.3;
+  }
+
+  section > p {
+    font-size: 0.95em;
+    margin-bottom: 28px;
+  }
+
+  .timeline {
+    gap: 18px;
+  }
+
+  .timeline-item {
+    padding: 16px;
+  }
+
+  .timeline-item h3 {
+    font-size: 1.05em;
+  }
+
+  .timeline-item p {
+    font-size: 0.9em;
+  }
+
+  .skills-container {
+    gap: 22px;
+  }
+
+  .skill h3 {
+    font-size: 0.95em;
+  }
+
+  .skill-bar {
+    height: 15px;
+  }
+
+  .award-list li {
+    padding: 13px;
+    font-size: 0.9em;
+  }
+
+  footer {
+    font-size: 0.8em;
+    padding: 18px 10px;
+  }
+
+}
+
+
+/* Small Mobile Screens */
+@media screen and (max-width: 360px) {
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav-links {
+    gap: 9px 11px;
+  }
+
+  .nav-links li a {
+    font-size: 11px;
+  }
+
+  section h2 {
+    font-size: 1.6em;
+  }
+
+  section {
+    padding: 35px 14px;
+  }
+
 }

@@ -1,42 +1,59 @@
-/* Reset */
+
+/* ==============================
+   GENERAL RESET
+============================== */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Google Font */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   min-height: 100vh;
-  background: url('https://wallpapercave.com/wp/wp2855723.jpg') 
+  background: url('https://wallpapercave.com/wp/wp2855723.jpg')
               no-repeat center center fixed;
   background-size: cover;
   color: #fff;
   position: relative;
+  overflow-x: hidden;
 }
 
 body::before {
   content: "";
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.55)
+  );
   z-index: -1;
 }
 
-/* Navbar */
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   padding: 15px 50px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(20px);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  position: fixed; 
-  top: 0; left: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   font-weight: 600;
   z-index: 1000;
@@ -49,29 +66,49 @@ body::before {
   gap: 10px;
   font-size: 22px;
   color: #fff;
+  white-space: nowrap;
 }
-.logo img { height: 48px; border-radius: 50%; }
 
-.nav-links { list-style: none; display: flex; gap: 25px; }
+.logo img {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
 .nav-links li a {
   text-decoration: none;
   color: #ffc107;
   font-weight: 600;
   transition: 0.3s;
+  white-space: nowrap;
 }
-.nav-links li a:hover{
+
+.nav-links li a:hover {
   color: #fff;
 }
 
-.nav-links li a.active { 
-  color: #fff; 
-  font-weight: 600; 
+.nav-links li a.active {
+  color: #fff;
+  font-weight: 600;
 }
 
+/* ==============================
+   HERO SECTION
+============================== */
 
-/* Hero Section */
 .portfolio-hero {
-  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
   color: #fff;
   text-align: center;
   padding: 120px 20px 80px;
@@ -86,24 +123,35 @@ body::before {
   font-size: 1.2em;
   max-width: 700px;
   margin: 0 auto;
+  line-height: 1.7;
 }
 
-/* Portfolio Filter Buttons */
+/* ==============================
+   PORTFOLIO FILTER BUTTONS
+============================== */
+
 .portfolio-filter {
-  text-align: center;
-  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
-  margin: 00px 0 0px;
-  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
 }
 
 .filter-btn {
   padding: 10px 20px;
-  margin: 5px;
   border: none;
   border-radius: 30px;
   background: #f0f0f0;
   cursor: pointer;
+  font-family: inherit;
   font-weight: bold;
+  font-size: 14px;
   transition: all 0.3s ease;
 }
 
@@ -114,27 +162,37 @@ body::before {
   transform: scale(1.05);
 }
 
-/* Portfolio Grid */
+/* ==============================
+   PORTFOLIO GRID
+============================== */
+
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
   padding: 50px 40px;
-  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
+  width: 100%;
 }
 
 .portfolio-card {
   position: relative;
   overflow: hidden;
   border-radius: 15px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
   cursor: pointer;
   transition: transform 0.5s ease;
+  min-width: 0;
 }
 
 .portfolio-card img {
   width: 100%;
+  height: 280px;
   display: block;
+  object-fit: cover;
   transition: transform 0.5s ease;
 }
 
@@ -146,10 +204,12 @@ body::before {
   transform: scale(1.1);
 }
 
+/* Image overlay */
+
 .card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.3);
+  background: rgba(0, 0, 0, 0.3);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -173,18 +233,26 @@ body::before {
 
 .card-overlay p {
   font-size: 1em;
+  line-height: 1.6;
 }
 
-/* Filter: hide cards that don't match the selected category */
+/* Hide filtered cards */
+
 .portfolio-card.hide {
   display: none;
 }
 
-/* Testimonials Section */
+/* ==============================
+   TESTIMONIALS SECTION
+============================== */
+
 .portfolio-testimonials {
   padding: 80px 20px;
   text-align: center;
-  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
 }
 
 .portfolio-testimonials h2 {
@@ -195,18 +263,20 @@ body::before {
 
 .testimonial {
   max-width: 600px;
+  width: 100%;
   margin: 20px auto;
   background: rgba(255, 255, 255, 0.10);
   backdrop-filter: blur(10px);
   padding: 30px;
   border-radius: 15px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
   color: #fff;
 }
 
 .testimonial p {
   font-style: italic;
   margin-bottom: 10px;
+  line-height: 1.7;
 }
 
 .testimonial span {
@@ -214,20 +284,28 @@ body::before {
   color: #ffb347;
 }
 
-/* Call To Action */
+/* ==============================
+   CALL TO ACTION
+============================== */
+
 .portfolio-cta {
   text-align: center;
   padding: 80px 20px;
-  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
   color: #fff;
 }
 
 .portfolio-cta h2 {
   font-size: 2.5em;
   margin-bottom: 30px;
+  line-height: 1.4;
 }
 
 .portfolio-cta .btn {
+  display: inline-block;
   padding: 15px 40px;
   background: #fff;
   color: #050329;
@@ -242,51 +320,242 @@ body::before {
   color: #fff;
 }
 
-/* Footer */
+/* ==============================
+   FOOTER
+============================== */
+
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 20px 15px 25px;
   color: #fff;
   font-size: 0.95em;
   letter-spacing: 0.5px;
-  padding-bottom: 25px;
-  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.3)
+  );
 }
 
-/* Responsive Design */
-@media screen and (max-width: 768px) {
+/* ==============================
+   TABLET RESPONSIVE DESIGN
+============================== */
+
+@media screen and (max-width: 1024px) {
+
   .navbar {
-    padding: 15px 30px;
+    padding: 15px 25px;
+    flex-direction: column;
+    gap: 15px;
   }
 
-  .portfolio-hero h1 {
-    font-size: 2.5em;
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 20px;
   }
 
-  .portfolio-hero p {
-    font-size: 1em;
+  .portfolio-hero {
+    padding-top: 160px;
   }
 
   .portfolio-grid {
-    padding: 40px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 40px 25px;
     gap: 20px;
   }
+
 }
 
-@media screen and (max-width: 480px) {
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+============================== */
+
+@media screen and (max-width: 600px) {
+
+  body {
+    background-attachment: scroll;
+  }
+
+  /* Mobile navigation */
+
+  .navbar {
+    position: relative;
+    padding: 15px 12px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 19px;
+    justify-content: center;
+  }
+
+  .logo img {
+    width: 42px;
+    height: 42px;
+  }
+
   .nav-links {
-    display: none; /* mobile menu can be added later */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 16px;
+    width: 100%;
+  }
+
+  .nav-links li a {
+    font-size: 13px;
+  }
+
+  /* Hero */
+
+  .portfolio-hero {
+    padding: 45px 18px 40px;
   }
 
   .portfolio-hero h1 {
-    font-size: 2em;
+    font-size: 2.1em;
+    margin-bottom: 12px;
   }
 
   .portfolio-hero p {
     font-size: 0.95em;
+    line-height: 1.6;
+  }
+
+  /* Filter buttons */
+
+  .portfolio-filter {
+    padding: 15px 10px;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 9px 15px;
+    font-size: 12px;
+    margin: 2px;
+  }
+
+  /* Portfolio cards */
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    padding: 25px 15px;
+    gap: 20px;
+  }
+
+  .portfolio-card img {
+    height: 250px;
+  }
+
+  /* Keep descriptions visible on touch screens */
+
+  .card-overlay {
+    opacity: 1;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    height: auto;
+    inset: auto 0 0;
+    min-height: 45%;
+    background: linear-gradient(
+      transparent,
+      rgba(0, 0, 0, 0.9)
+    );
+    backdrop-filter: none;
+  }
+
+  .card-overlay h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+  }
+
+  .card-overlay p {
+    font-size: 0.85em;
+  }
+
+  /* Testimonials */
+
+  .portfolio-testimonials {
+    padding: 45px 15px;
+  }
+
+  .portfolio-testimonials h2 {
+    font-size: 1.7em;
+    margin-bottom: 30px;
+  }
+
+  .testimonial {
+    padding: 22px 17px;
+    margin: 15px auto;
+  }
+
+  .testimonial p {
+    font-size: 0.9em;
+  }
+
+  .testimonial span {
+    font-size: 0.9em;
+  }
+
+  /* Call to action */
+
+  .portfolio-cta {
+    padding: 50px 18px;
   }
 
   .portfolio-cta h2 {
-    font-size: 2em;
+    font-size: 1.7em;
+    margin-bottom: 25px;
   }
+
+  .portfolio-cta .btn {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+
+  /* Footer */
+
+  footer {
+    font-size: 0.8em;
+    padding: 18px 10px;
+  }
+
+}
+
+/* ==============================
+   SMALL MOBILE SCREENS
+============================== */
+
+@media screen and (max-width: 380px) {
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav-links {
+    gap: 10px 12px;
+  }
+
+  .nav-links li a {
+    font-size: 12px;
+  }
+
+  .portfolio-hero h1 {
+    font-size: 1.8em;
+  }
+
+  .filter-btn {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .portfolio-card img {
+    height: 220px;
+  }
+
+  .portfolio-cta h2 {
+    font-size: 1.5em;
+  }
+
 }

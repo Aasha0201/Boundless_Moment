@@ -1,43 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Photography Login</title>
+
   <link rel="stylesheet" href="login.css">
 </head>
+
 <body>
 
   <div class="login-circle">
-    <form id="loginForm" class="login-circle">
+
+    <form id="loginForm" class="login-form">
+
       <h2 class="login">LOGIN</h2>
 
       <div class="input-box">
-        Username <br>
-        <input id="email" class="ph" type="text" value="guest@photography.com">
+        Username
+        <br>
+        <input
+          id="email"
+          class="ph"
+          type="text"
+          value="guest@photography.com"
+          autocomplete="username"
+          required>
       </div>
 
       <div class="input-box">
-        Password <br>
-        <input id="secureKey" type="password" value="guest12345">
+        Password
+        <br>
+        <input
+          id="secureKey"
+          type="password"
+          value="guest12345"
+          autocomplete="current-password"
+          required>
       </div>
 
       <button type="submit" class="btn">SIGN IN</button>
 
-      <div class="forgot">Forgot your password? <a href="#" id="forgotPassword">Press here</a></div>
+      <div class="forgot">
+        Forgot your password?
+        <a href="#" id="forgotPassword">Press here</a>
+      </div>
 
-      <!-- Orange Circles -->
-      <div class="circle top-left"></div>
-      <div class="circle bottom-left"></div>
-      <div class="circle bottom-right"></div>
-      <div class="circle top-right"></div>
     </form>
+
+    <!-- Decorative Orange Circles -->
+    <div class="circle top-left"></div>
+    <div class="circle bottom-left"></div>
+    <div class="circle bottom-right"></div>
+    <div class="circle top-right"></div>
+
   </div>
 
   <script>
     document.getElementById("loginForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      window.location.href = "home.html"; // change to your website's main page
+      window.location.href = "home.html";
+    });
+
+    document.getElementById("forgotPassword").addEventListener("click", function (e) {
+      e.preventDefault();
+      alert("Please contact the website administrator to reset your password.");
     });
   </script>
 
